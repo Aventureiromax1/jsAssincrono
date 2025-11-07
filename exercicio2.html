@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 2 - Ping</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Simulação de Ping</h1>
+  <input type="text" id="host" placeholder="Digite o host (ex: google.com)">
+  <button onclick="pingar()">Ping</button>
+  <div id="saida"></div>
+
+  <script>
+    async function ping(host) {
+      for (let i = 1; i <= 4; i++) {
+        const tempo = Math.floor(Math.random() * 100) + 1;
+        document.getElementById("saida").innerHTML += 
+          `Resposta de ${host}: bytes=32 tempo=${tempo}ms TTL=52<br>`;
+        await new Promise(r => setTimeout(r, 1000));
+      }
+      document.getElementById("saida").innerHTML += "<b>Ping concluído.</b>";
+    }
+
+    function pingar() {
+      document.getElementById("saida").innerHTML = "";
+      const host = document.getElementById("host").value;
+      if (host.trim() === "") {
+        alert("Digite um host válido!");
+        return;
+      }
+      ping(host);
+    }
+  </script>
+</body>
+</html>

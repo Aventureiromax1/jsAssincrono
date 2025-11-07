@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 3 - Pedido Ifood</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Simulação de Pedido - Ifood</h1>
+  <button onclick="fazerPedido()">Fazer Pedido</button>
+  <div id="andamento"></div>
+
+  <script>
+    const etapas = [
+      {texto: "Pedido realizado!", tempo: 1000},
+      {texto: "Pedido aceito pela loja!", tempo: 2000},
+      {texto: "Preparando o pedido...", tempo: 4000},
+      {texto: "Saiu para entrega!", tempo: 3000},
+      {texto: "Pedido entregue! 🍔", tempo: 1000}
+    ];
+
+    async function fazerPedido() {
+      const div = document.getElementById("andamento");
+      div.innerHTML = "";
+      for (const etapa of etapas) {
+        div.innerHTML += `<p>${etapa.texto}</p>`;
+        await new Promise(r => setTimeout(r, etapa.tempo));
+      }
+      div.innerHTML += "<h3>✅ Pedido concluído!</h3>";
+    }
+  </script>
+</body>
+</html>

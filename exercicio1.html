@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 1 - Carregamento</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Carregamento do Sistema</h1>
+  <div id="status"></div>
+  <img id="imagem" src="" alt="">
+
+  <script>
+    const status = document.getElementById("status");
+    const img = document.getElementById("imagem");
+
+    function etapa(texto, imagem, tempo) {
+      return new Promise(resolve => {
+        status.textContent = texto;
+        img.src = imagem;
+        setTimeout(resolve, tempo);
+      });
+    }
+
+    async function carregar() {
+      await etapa("Inicializando...", "https://cdn-icons-png.flaticon.com/512/992/992651.png", 1000);
+      await etapa("Carregando módulos...", "https://cdn-icons-png.flaticon.com/512/992/992700.png", 4000);
+      await etapa("Sistema pronto!", "https://cdn-icons-png.flaticon.com/512/845/845646.png", 1000);
+    }
+
+    carregar();
+  </script>
+</body>
+</html>

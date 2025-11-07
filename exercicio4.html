@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 4 - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Simulação de Login</h1>
+  <p>usuario = admin / senha = 123456</p>
+  <input type="text" id="usuario" placeholder="Usuário"><br>
+  <input type="password" id="senha" placeholder="Senha"><br>
+  <button onclick="login()">Entrar</button>
+  <p id="mensagem"></p>
+
+  <script>
+    function autenticar(usuario, senha) {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          if (usuario === "admin" && senha === "123456") {
+            resolve("Login realizado com sucesso!");
+          } else {
+            reject("Usuário e/ou senha inválidos.");
+          }
+        }, 3000);
+      });
+    }
+
+    function login() {
+      const usuario = document.getElementById("usuario").value;
+      const senha = document.getElementById("senha").value;
+      const msg = document.getElementById("mensagem");
+      msg.textContent = "Verificando...";
+      autenticar(usuario, senha)
+        .then(sucesso => msg.textContent = sucesso)
+        .catch(erro => msg.textContent = erro);
+    }
+  </script>
+</body>
+</html>

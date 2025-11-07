@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 5 - Sorteio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Sorteio com Promise</h1>
+  <button onclick="iniciarSorteio()">Sortear</button>
+  <p id="resultado"></p>
+
+  <script>
+    function sorteio() {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const numero = Math.floor(Math.random() * 10) + 1;
+          if (numero > 5) resolve(`Você ganhou! Número sorteado: ${numero}`);
+          else reject(`Tente novamente. Número: ${numero}`);
+        }, 1000);
+      });
+    }
+
+    async function iniciarSorteio() {
+      const res = document.getElementById("resultado");
+      res.textContent = "Sorteando...";
+      let ganhou = false;
+      while (!ganhou) {
+        try {
+          const msg = await sorteio();
+          res.textContent = msg;
+          ganhou = true;
+        } catch (err) {
+          res.textContent = err;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
